@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مراحل تطوير المشروع</title>
+<style>
+  :root{
+    --bg: #f6f4ee;
+    --panel: #ffffff;
+    --ink: #1f2a24;
+    --muted: #6b7570;
+    --line: #dfe3dd;
+    --accent: #2f6f4f;
+    --accent-dark: #234f39;
+    --danger: #a4453a;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family: "Tahoma", "Segoe UI", sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    min-height:100vh;
+    padding:24px 16px 60px;
+  }
+  .wrap{ max-width:760px; margin:0 auto; }
+  nav{
+    display:flex;
+    gap:10px;
+    margin-bottom:20px;
+  }
+  nav a{
+    text-decoration:none;
+    font-size:0.85rem;
+    padding:7px 14px;
+    border-radius:20px;
+    border:1px solid var(--line);
+    color:var(--muted);
+    background:var(--panel);
+  }
+  nav a.active{
+    background:var(--accent);
+    border-color:var(--accent);
+    color:#fff;
+  }
+  header{ margin-bottom:24px; }
+  header h1{ font-size:1.5rem; margin:0 0 4px; }
+  header p{ margin:0; color:var(--muted); font-size:0.95rem; }
+  .panel{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:20px;
+    margin-bottom:20px;
+  }
+  .panel h2{ font-size:1.05rem; margin:0 0 6px; color:var(--accent-dark); }
+
+  .stage{
+    display:flex;
+    gap:14px;
+    align-items:flex-start;
+  }
+  .stage-num{
+    flex:0 0 auto;
+    width:34px;
+    height:34px;
+    border-radius:50%;
+    background:#e4f2e9;
+    color:var(--accent-dark);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:600;
+    font-size:0.95rem;
+  }
+  .stage-body{ flex:1; }
+  .stage-body h3{
+    margin:4px 0 4px;
+    font-size:1rem;
+  }
+  .stage-body p{
+    margin:0;
+    color:var(--muted);
+    font-size:0.9rem;
+    line-height:1.6;
+  }
+  .stage-body .applied{
+    margin-top:8px;
+    background:#fbfbf9;
+    border:1px solid var(--line);
+    border-radius:7px;
+    padding:8px 12px;
+    font-size:0.85rem;
+    color:var(--ink);
+  }
+  .stage-body .applied b{
+    color:var(--accent-dark);
+  }
+  .connector{
+    width:2px;
+    background:var(--line);
+    margin:0 16px;
+    flex-shrink:0;
+    align-self:stretch;
+    min-height:20px;
+  }
+  .stage-row{ display:flex; }
+  .stage-row .col-line{
+    flex:0 0 34px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+  }
+  .stage-row .col-line .bar{
+    flex:1;
+    width:2px;
+    background:var(--line);
+  }
+  .stage-row .col-content{
+    flex:1;
+    padding-inline-start:14px;
+    padding-bottom:22px;
+  }
+  .loop-note{
+    text-align:center;
+    color:var(--muted);
+    font-size:0.85rem;
+    padding:10px 14px;
+    border:1px dashed var(--line);
+    border-radius:8px;
+    margin-top:6px;
+  }
+  footer{ text-align:center; color:var(--muted); font-size:0.78rem; margin-top:30px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <nav>
+    <a href="index.html">📚 نظام المكتبة</a>
+    <a href="sdlc-report.html" class="active">🔄 مراحل التطوير</a>
+     <a href="use-case-diagram.html" >🧭 مخطط التحليل</a>
+  </nav>
+
+  <header>
+    <h1>مراحل تطوير المشروع البرمجي</h1>
+    <p>تحليل → تصميم → تنفيذ → اختبار → صيانة، مطبقة على مشروع نظام إدارة المكتبة.</p>
+  </header>
+
+  <div class="panel">
+
+    <div class="stage-row">
+      <div class="col-line"><div class="bar"></div></div>
+      <div class="col-content">
+        <div class="stage">
+          <div class="stage-num">1</div>
+          <div class="stage-body">
+            <h3>تحليل المتطلبات</h3>
+            <p>دراسة المشكلة وفهم احتياج المستخدم قبل كتابة أي كود، وتحديد ماذا يجب أن يفعله النظام.</p>
+            <div class="applied"><b>في مشروع المكتبة:</b> تحديد أن المستخدم يحتاج إضافة كتب، متابعة حالتها (متاح/معار)، والبحث بينها.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage-row">
+      <div class="col-line"><div class="bar"></div></div>
+      <div class="col-content">
+        <div class="stage">
+          <div class="stage-num">2</div>
+          <div class="stage-body">
+            <h3>التصميم</h3>
+            <p>تحويل المتطلبات إلى تصور بصري وبنية تقنية قبل البرمجة: شكل الواجهة، وهيكلة البيانات.</p>
+            <div class="applied"><b>في مشروع المكتبة:</b> تصميم شكل الصفحة (نموذج إضافة، جدول عرض، إحصائيات) وتصميم حقول الكتاب (العنوان، المؤلف، التصنيف، الحالة).</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage-row">
+      <div class="col-line"><div class="bar"></div></div>
+      <div class="col-content">
+        <div class="stage">
+          <div class="stage-num">3</div>
+          <div class="stage-body">
+            <h3>التنفيذ</h3>
+            <p>كتابة الكود الفعلي بناءً على ما تم تصميمه، وربط كل جزء بالآخر.</p>
+            <div class="applied"><b>في مشروع المكتبة:</b> برمجة الواجهة بـ HTML/CSS، ومنطق الإضافة والبحث والحذف بـ JavaScript.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage-row">
+      <div class="col-line"><div class="bar"></div></div>
+      <div class="col-content">
+        <div class="stage">
+          <div class="stage-num">4</div>
+          <div class="stage-body">
+            <h3>الاختبار</h3>
+            <p>التأكد أن كل وظيفة تعمل كما هو متوقع، واكتشاف الأخطاء قبل التسليم.</p>
+            <div class="applied"><b>في مشروع المكتبة:</b> تجربة إضافة كتاب بدون عنوان (يظهر تنبيه)، تجربة البحث، وتجربة تبديل حالة الكتاب.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage-row">
+      <div class="col-line"></div>
+      <div class="col-content">
+        <div class="stage">
+          <div class="stage-num">5</div>
+          <div class="stage-body">
+            <h3>الصيانة</h3>
+            <p>المرحلة المستمرة بعد التسليم: إصلاح الأخطاء التي تظهر لاحقاً، أو إضافة ميزات جديدة.</p>
+            <div class="applied"><b>في مشروع المكتبة:</b> مثال مستقبلي — إضافة ميزة تسجيل دخول، أو ربط النظام بقاعدة بيانات حقيقية لاحقاً.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="loop-note">
+      ↻ إذا ظهرت متطلبات جديدة أثناء الصيانة، يعود المشروع إلى مرحلة التحليل من جديد
+    </div>
+
+  </div>
+
+  <footer>جزء من تقرير مشروع نظام إدارة المكتبة.</footer>
+
+</div>
+</body>
+</html>

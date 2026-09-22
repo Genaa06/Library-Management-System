@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مخطط التحليل</title>
+<style>
+  :root{
+    --bg: #f6f4ee;
+    --panel: #ffffff;
+    --ink: #1f2a24;
+    --muted: #6b7570;
+    --line: #dfe3dd;
+    --accent: #2f6f4f;
+    --accent-dark: #234f39;
+    --danger: #a4453a;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family: "Tahoma", "Segoe UI", sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    min-height:100vh;
+    padding:24px 16px 60px;
+  }
+  .wrap{ max-width:760px; margin:0 auto; }
+  nav{ display:flex; gap:10px; margin-bottom:20px; flex-wrap:wrap; }
+  nav a{
+    text-decoration:none; font-size:0.85rem; padding:7px 14px;
+    border-radius:20px; border:1px solid var(--line); color:var(--muted); background:var(--panel);
+  }
+  nav a.active{ background:var(--accent); border-color:var(--accent); color:#fff; }
+  header{ margin-bottom:24px; }
+  header h1{ font-size:1.5rem; margin:0 0 4px; }
+  header p{ margin:0; color:var(--muted); font-size:0.95rem; }
+  .panel{
+    background:var(--panel); border:1px solid var(--line);
+    border-radius:10px; padding:20px; margin-bottom:20px;
+  }
+  .panel h2{ font-size:1.05rem; margin:0 0 14px; color:var(--accent-dark); }
+  .diagram-holder{
+    display:flex;
+    justify-content:center;
+    padding:10px 0 6px;
+  }
+  .diagram-holder svg{ max-width:380px; width:100%; height:auto; }
+  .node-box{ fill:#e4f2e9; stroke:#2f6f4f; stroke-width:0.5; }
+  .node-text{ fill:#234f39; font-size:14px; font-family:Tahoma, sans-serif; }
+  .actor-shape{ fill:#f1efe8; stroke:#6b7570; stroke-width:0.5; }
+  .actor-text{ fill:#5f5e5a; font-size:12px; font-family:Tahoma, sans-serif; }
+  .link-line{ stroke:#b4b2a9; stroke-width:1; }
+  .legend{
+    display:flex; flex-direction:column; gap:8px;
+    margin-top:10px;
+  }
+  .legend-item{
+    display:flex; gap:10px; align-items:flex-start;
+    font-size:0.9rem;
+  }
+  .legend-num{
+    flex:0 0 auto; width:24px; height:24px; border-radius:50%;
+    background:#e4f2e9; color:#234f39; font-size:0.8rem; font-weight:600;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .legend-text b{ color:var(--accent-dark); }
+  .legend-text p{ margin:2px 0 0; color:var(--muted); font-size:0.85rem; }
+  footer{ text-align:center; color:var(--muted); font-size:0.78rem; margin-top:30px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <nav>
+     <a href="index.html" >📚 نظام المكتبة</a>
+    <a href="sdlc-report.html">🔄 مراحل التطوير</a>
+    <a href="use-case-diagram.html" class="active">🧭 مخطط التحليل</a>
+  </nav>
+
+  <header>
+    <h1>مخطط تحليل حالات الاستخدام</h1>
+    <p>مخطط Use Case يمثل مرحلة تحليل المتطلبات لنظام إدارة المكتبة — يوضح المستخدم والوظائف الأساسية التي يقدمها النظام.</p>
+  </header>
+
+  <div class="panel">
+    <h2>المخطط</h2>
+    <div class="diagram-holder">
+      <svg viewBox="0 0 380 400" xmlns="http://www.w3.org/2000/svg">
+        <line x1="304" y1="179" x2="240" y2="95" class="link-line"/>
+        <line x1="304" y1="179" x2="240" y2="175" class="link-line"/>
+        <line x1="304" y1="179" x2="240" y2="255" class="link-line"/>
+        <line x1="304" y1="179" x2="240" y2="335" class="link-line"/>
+
+        <rect x="40" y="70" width="200" height="50" rx="25" class="node-box"/>
+        <text x="140" y="95" text-anchor="middle" dominant-baseline="central" class="node-text">إضافة كتاب جديد</text>
+
+        <rect x="40" y="150" width="200" height="50" rx="25" class="node-box"/>
+        <text x="140" y="175" text-anchor="middle" dominant-baseline="central" class="node-text">البحث عن كتاب</text>
+
+        <rect x="40" y="230" width="200" height="50" rx="25" class="node-box"/>
+        <text x="140" y="255" text-anchor="middle" dominant-baseline="central" class="node-text">تبديل حالة الكتاب</text>
+
+        <rect x="40" y="310" width="200" height="50" rx="25" class="node-box"/>
+        <text x="140" y="335" text-anchor="middle" dominant-baseline="central" class="node-text">حذف كتاب</text>
+
+        <circle cx="320" cy="140" r="14" class="actor-shape"/>
+        <rect x="304" y="154" width="32" height="50" rx="10" class="actor-shape"/>
+        <text x="320" y="222" text-anchor="middle" class="actor-text">المستخدم</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>شرح المخطط</h2>
+    <div class="legend">
+      <div class="legend-item">
+        <div class="legend-num">1</div>
+        <div class="legend-text">
+          <b>الفاعل (Actor):</b> المستخدم
+          <p>الجهة الوحيدة اللي تتعامل مباشرة مع النظام في مشروع المكتبة.</p>
+        </div>
+      </div>
+      <div class="legend-item">
+        <div class="legend-num">2</div>
+        <div class="legend-text">
+          <b>حالات الاستخدام (Use Cases):</b> أربع وظائف أساسية
+          <p>إضافة كتاب، البحث، تبديل الحالة (متاح/معار)، وحذف كتاب — نتيجة مباشرة لمرحلة تحليل المتطلبات قبل أي برمجة.</p>
+        </div>
+      </div>
+      <div class="legend-item">
+        <div class="legend-num">3</div>
+        <div class="legend-text">
+          <b>ليش هذا المخطط مهم:</b>
+          <p>هو ناتج مرحلة التحليل، ويصير مرجع واضح للمبرمج وقت التصميم والتنفيذ — يمنع نسيان أي وظيفة أساسية.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+
+</div>
+</body>
+</html>

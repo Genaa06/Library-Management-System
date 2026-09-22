@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نظام إدارة المكتبة</title>
+<style>
+  :root{
+    --bg: #f6f4ee;
+    --panel: #ffffff;
+    --ink: #1f2a24;
+    --muted: #6b7570;
+    --line: #dfe3dd;
+    --accent: #2f6f4f;
+    --accent-dark: #234f39;
+    --danger: #a4453a;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family: "Tahoma", "Segoe UI", sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    min-height:100vh;
+    padding:24px 16px 60px;
+  }
+  .wrap{
+    max-width:760px;
+    margin:0 auto;
+  }
+  nav{
+    display:flex;
+    gap:10px;
+    margin-bottom:20px;
+  }
+  nav a{
+    text-decoration:none;
+    font-size:0.85rem;
+    padding:7px 14px;
+    border-radius:20px;
+    border:1px solid var(--line);
+    color:var(--muted);
+    background:var(--panel);
+  }
+  nav a.active{
+    background:var(--accent);
+    border-color:var(--accent);
+    color:#fff;
+  }
+  header{
+    margin-bottom:24px;
+  }
+  header h1{
+    font-size:1.5rem;
+    margin:0 0 4px;
+    letter-spacing:0.2px;
+  }
+  header p{
+    margin:0;
+    color:var(--muted);
+    font-size:0.95rem;
+  }
+  .panel{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:20px;
+    margin-bottom:20px;
+  }
+  .panel h2{
+    font-size:1.05rem;
+    margin:0 0 14px;
+    color:var(--accent-dark);
+  }
+  .row{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+  }
+  .field{
+    flex:1 1 160px;
+    display:flex;
+    flex-direction:column;
+    gap:4px;
+  }
+  label{
+    font-size:0.8rem;
+    color:var(--muted);
+  }
+  input, select{
+    padding:9px 10px;
+    border:1px solid var(--line);
+    border-radius:7px;
+    font-size:0.95rem;
+    background:#fbfbf9;
+    color:var(--ink);
+    font-family:inherit;
+  }
+  input:focus, select:focus{
+    outline:2px solid var(--accent);
+    outline-offset:1px;
+  }
+  .actions{
+    margin-top:14px;
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+  }
+  button{
+    border:none;
+    border-radius:7px;
+    padding:10px 16px;
+    font-size:0.92rem;
+    cursor:pointer;
+    font-family:inherit;
+  }
+  .btn-primary{
+    background:var(--accent);
+    color:#fff;
+  }
+  .btn-primary:hover{background:var(--accent-dark);}
+  .btn-ghost{
+    background:transparent;
+    border:1px solid var(--line);
+    color:var(--ink);
+  }
+  .btn-ghost:hover{border-color:var(--accent);}
+  .stats{
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+    margin-bottom:6px;
+  }
+  .stat{
+    flex:1 1 120px;
+    background:#fbfbf9;
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:12px 14px;
+  }
+  .stat .num{
+    font-size:1.4rem;
+    font-weight:600;
+    color:var(--accent-dark);
+  }
+  .stat .lbl{
+    font-size:0.78rem;
+    color:var(--muted);
+  }
+  table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:0.9rem;
+  }
+  th, td{
+    text-align:right;
+    padding:10px 8px;
+    border-bottom:1px solid var(--line);
+  }
+  th{
+    color:var(--muted);
+    font-weight:600;
+    font-size:0.8rem;
+  }
+  tr:last-child td{border-bottom:none;}
+  .badge{
+    display:inline-block;
+    padding:2px 9px;
+    border-radius:20px;
+    font-size:0.75rem;
+  }
+  .badge.available{background:#e4f2e9; color:var(--accent-dark);}
+  .badge.borrowed{background:#f3e6e2; color:var(--danger);}
+  .row-actions{
+    display:flex;
+    gap:6px;
+    justify-content:flex-end;
+  }
+  .icon-btn{
+    background:transparent;
+    border:none;
+    color:var(--muted);
+    font-size:0.85rem;
+    padding:4px 6px;
+    cursor:pointer;
+  }
+  .icon-btn:hover{color:var(--accent-dark);}
+  .icon-btn.del:hover{color:var(--danger);}
+  .empty{
+    text-align:center;
+    color:var(--muted);
+    padding:30px 10px;
+    font-size:0.9rem;
+  }
+  .search{
+    margin-bottom:14px;
+  }
+  footer{
+    text-align:center;
+    color:var(--muted);
+    font-size:0.78rem;
+    margin-top:30px;
+  }
+  @media (max-width:480px){
+    th:nth-child(3), td:nth-child(3){display:none;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <nav>
+    <a href="index.html" class="active">📚 نظام المكتبة</a>
+    <a href="sdlc-report.html">🔄 مراحل التطوير</a>
+   <a href="use-case-diagram.html" >🧭 مخطط التحليل</a>
+  </nav>
+
+  <header>
+    <h1>📚 نظام إدارة المكتبة</h1>
+    <p>برنامج متكامل لإضافة الكتب، متابعة حالتها، والبحث عنها — يعمل على أي متصفح أو جهاز.</p>
+  </header>
+
+  <div class="panel">
+    <h2>إضافة كتاب جديد</h2>
+    <div class="row">
+      <div class="field">
+        <label for="title">عنوان الكتاب</label>
+        <input id="title" type="text" placeholder="مثال: أساسيات البرمجة">
+      </div>
+      <div class="field">
+        <label for="author">المؤلف</label>
+        <input id="author" type="text" placeholder="اسم المؤلف">
+      </div>
+      <div class="field">
+        <label for="category">التصنيف</label>
+        <input id="category" type="text" placeholder="مثال: علوم حاسب">
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn-primary" onclick="addBook()">إضافة الكتاب</button>
+      <button class="btn-ghost" onclick="clearForm()">مسح الحقول</button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="stats">
+      <div class="stat">
+        <div class="num" id="statTotal">0</div>
+        <div class="lbl">إجمالي الكتب</div>
+      </div>
+      <div class="stat">
+        <div class="num" id="statAvailable">0</div>
+        <div class="lbl">متاحة</div>
+      </div>
+      <div class="stat">
+        <div class="num" id="statBorrowed">0</div>
+        <div class="lbl">معارة</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>قائمة الكتب</h2>
+    <div class="search">
+      <input id="searchBox" type="text" placeholder="ابحث بالعنوان أو المؤلف أو التصنيف..." oninput="render()">
+    </div>
+    <div id="tableHolder"></div>
+  </div>
+
+
+
+</div>
+
+<script>
+  let books = [
+    { id: 1, title: "أساسيات جافا", author: "أحمد سالم", category: "برمجة", status: "available" },
+    { id: 2, title: "تصميم واجهات المستخدم", author: "سارة محمد", category: "تصميم", status: "borrowed" }
+  ];
+  let nextId = 3;
+
+  function addBook(){
+    const title = document.getElementById('title').value.trim();
+    const author = document.getElementById('author').value.trim();
+    const category = document.getElementById('category').value.trim();
+
+    if(!title || !author){
+      alert('الرجاء إدخال عنوان الكتاب واسم المؤلف على الأقل.');
+      return;
+    }
+
+    books.push({
+      id: nextId++,
+      title, author,
+      category: category || "عام",
+      status: "available"
+    });
+
+    clearForm();
+    render();
+  }
+
+  function clearForm(){
+    document.getElementById('title').value = '';
+    document.getElementById('author').value = '';
+    document.getElementById('category').value = '';
+    document.getElementById('title').focus();
+  }
+
+  function toggleStatus(id){
+    const b = books.find(x => x.id === id);
+    if(b) b.status = b.status === 'available' ? 'borrowed' : 'available';
+    render();
+  }
+
+  function deleteBook(id){
+    books = books.filter(x => x.id !== id);
+    render();
+  }
+
+  function render(){
+    const q = document.getElementById('searchBox').value.trim().toLowerCase();
+    const filtered = books.filter(b =>
+      b.title.toLowerCase().includes(q) ||
+      b.author.toLowerCase().includes(q) ||
+      b.category.toLowerCase().includes(q)
+    );
+
+    document.getElementById('statTotal').textContent = books.length;
+    document.getElementById('statAvailable').textContent = books.filter(b=>b.status==='available').length;
+    document.getElementById('statBorrowed').textContent = books.filter(b=>b.status==='borrowed').length;
+
+    const holder = document.getElementById('tableHolder');
+
+    if(filtered.length === 0){
+      holder.innerHTML = '<div class="empty">لا توجد كتب مطابقة. أضف كتابًا جديدًا من الأعلى.</div>';
+      return;
+    }
+
+    let html = '<table><thead><tr>' +
+      '<th>العنوان</th><th>المؤلف</th><th>التصنيف</th><th>الحالة</th><th></th>' +
+      '</tr></thead><tbody>';
+
+    filtered.forEach(b => {
+      html += `<tr>
+        <td>${escapeHtml(b.title)}</td>
+        <td>${escapeHtml(b.author)}</td>
+        <td>${escapeHtml(b.category)}</td>
+        <td><span class="badge ${b.status}">${b.status === 'available' ? 'متاح' : 'معار'}</span></td>
+        <td>
+          <div class="row-actions">
+            <button class="icon-btn" onclick="toggleStatus(${b.id})">تبديل الحالة</button>
+            <button class="icon-btn del" onclick="deleteBook(${b.id})">حذف</button>
+          </div>
+        </td>
+      </tr>`;
+    });
+
+    html += '</tbody></table>';
+    holder.innerHTML = html;
+  }
+
+  function escapeHtml(str){
+    const d = document.createElement('div');
+    d.textContent = str;
+    return d.innerHTML;
+  }
+
+  render();
+</script>
+</body>
+</html>
