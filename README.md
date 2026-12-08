@@ -1,37 +1,46 @@
 # Library Management System
 
-## About
+A web app for managing a small library: add books, search them instantly and switch them between available and borrowed, with live totals.
 
-Library Management System is a simple web-based application for managing books in an organized way.
+**Live demo:** https://rad-kheer-d35a02.netlify.app/ &nbsp;·&nbsp; **Portfolio:** https://genaa06.github.io/Portfolio/Profile/
 
-The system allows users to add books, search for books, view their availability status, change the status, and delete books.
+![Library Management System](https://genaa06.github.io/Portfolio/Profile/assets/web/library.webp)
 
-## How It Works
+## The problem
 
-The system works directly in the web browser without using a database.
+Small libraries often track books on paper, which makes it hard to know what is borrowed or to find a specific book quickly.
 
-Book data is temporarily stored in a JavaScript array while the application is running. JavaScript is used to add, search, update, and delete book information dynamically.
+## What I did
 
-Since there is no database, the data is temporary and will not be saved permanently after refreshing or closing the page.
+- Designed and built the app, and deployed it to Netlify.
+- Documented the software development stages (SDLC) and drew a use-case diagram.
 
-## Main Features
+## Features
 
-- Add new books
-- Search for books
-- View book availability
-- Change book status between available and borrowed
-- Delete books
-- View total, available, and borrowed books
-- Dynamic updates using JavaScript
+- Add and delete books
+- Instant search by title, author or category as you type
+- Switch a book between available and borrowed with one click
+- Live totals for all, available and borrowed books
 
-## Technologies
+## Tech
 
-- HTML
-- CSS
-- JavaScript
+| Area | Used |
+|---|---|
+| Logic | Vanilla JavaScript, no libraries; data held in an array in the browser |
+| Layout | HTML, CSS variables, Flexbox and media queries (responsive) |
+| Diagram | Use-case diagram drawn in SVG |
+| Hosting | Netlify |
 
-## Project Pages
+> Data lives in the browser while the page is open, so it resets on refresh. There is no database in this version.
 
-- `index.html` - Main library management system
-- `sdlc-report.html` - Software development life cycle stages
-- `use-case-diagram.html` - Use Case analysis diagram
+## Pages
+
+| File | Purpose |
+|---|---|
+| `index.html` | The library app |
+| `sdlc-report.html` | Software development life cycle stages |
+| `use-case-diagram.html` | Use-case diagram |
+
+## Run it locally
+
+Open `Library-Management-System/index.html` in any browser. No installation needed.
